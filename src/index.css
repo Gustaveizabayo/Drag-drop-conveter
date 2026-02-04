@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+@theme {
+  --color-flow-ink: #000000;
+  --color-flow-ink-muted: #4a4a4a;
+  --color-flow-bg: #f8f9fa;
+  --color-flow-canvas: #ffffff;
+  --color-flow-border: #e0e0e0;
+  --color-flow-accent: #222222;
+
+  --shadow-flow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-flow-md: 0 4px 12px rgba(0, 0, 0, 0.03);
+  --shadow-flow-lg: 0 12px 24px rgba(0, 0, 0, 0.05);
+  --shadow-flow-xl: 0 20px 40px rgba(0, 0, 0, 0.04);
+
+  --radius-flow: 6px;
+  /* Soft academic, not sharp legal */
+  --radius-flow-lg: 12px;
+  --radius-flow-xl: 0px;
+  /* Sharp corners for formal sections */
+
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-flow-bg text-flow-ink overflow-hidden h-screen antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer components {
+  .app-sidebar {
+    @apply bg-white border-r border-flow-border shadow-flow-sm;
+  }
+
+  .btn-flow {
+    @apply flex items-center justify-center space-x-2 px-6 py-2.5 rounded-flow font-semibold transition-all duration-200 active:scale-95 cursor-pointer;
+  }
+
+  .btn-flow-primary {
+    @apply flex items-center justify-center space-x-2 px-6 py-2.5 rounded-flow font-bold transition-all duration-200 active:scale-[0.98] cursor-pointer bg-flow-ink text-white hover:bg-flow-ink-muted shadow-flow-sm;
+  }
+
+  .btn-flow-secondary {
+    @apply flex items-center justify-center space-x-2 px-6 py-2.5 rounded-flow font-semibold transition-all duration-200 active:scale-[0.98] cursor-pointer bg-white text-flow-ink border border-flow-ink hover:bg-flow-bg;
+  }
+
+  .sidebar-tool-card {
+    @apply flex flex-col items-center justify-center p-4 bg-white border border-flow-border rounded-flow cursor-pointer transition-all duration-200 hover:border-flow-ink hover:shadow-flow-md hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .editor-paper {
+    @apply bg-white shadow-flow-xl rounded-[1px] relative border border-flow-border;
+  }
+}
+
+/* Rounded Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+/* Animations */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.2s ease-out forwards;
+}
+
+/* Custom Grid */
+.grid-dots {
+  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+  background-size: 20px 20px;
+}
